@@ -800,8 +800,8 @@ bool Arduino_ESP32LCD8::begin(int32_t speed, int8_t dataMode)
       .cs_gpio_num = _cs,
       .pclk_hz = _speed,
       .trans_queue_depth = 10,
-      // on_color_trans_done = nullptr,
-      // user_ctx = nullptr,
+      .on_color_trans_done = drawCallback,
+      .user_ctx = nullptr,
       .lcd_cmd_bits = 8,
       .lcd_param_bits = 8,
       .dc_levels = {

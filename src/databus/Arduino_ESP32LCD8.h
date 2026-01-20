@@ -96,6 +96,8 @@ private:
 class Arduino_ESP32LCD8 : public Arduino_DataBus
 {
 public:
+  bool (*drawCallback)(esp_lcd_panel_io_handle_t, esp_lcd_panel_io_event_data_t *, void *) = nullptr;
+
   Arduino_ESP32LCD8(
       int8_t dc, int8_t cs, int8_t wr, int8_t rd,
       int8_t d0, int8_t d1, int8_t d2, int8_t d3, int8_t d4, int8_t d5, int8_t d6, int8_t d7); // Constructor
